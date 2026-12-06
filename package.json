@@ -1,0 +1,38 @@
+{
+  "name": "malkari-portfolio-ledger",
+  "version": "0.1.0",
+  "description": "Local-first Indian portfolio reconciliation, performance evidence and client report workbench",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": "./src/index.js",
+  "bin": {
+    "portfolio-ledger": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs",
+    "test:browser": "node scripts/browser.mjs",
+    "scan": "node scripts/scan.mjs",
+    "start": "python3 -m http.server 4180 --directory dist",
+    "prepack": "npm test"
+  },
+  "license": "MIT",
+  "author": "Sreenivasulu Malkari",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/malkarisreenivasulu/malkari-portfolio-ledger.git"
+  },
+  "devDependencies": {
+    "playwright": "1.58.2"
+  }
+}

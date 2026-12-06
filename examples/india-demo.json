@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "portfolio": {
+    "id": "DEMO-CORE-01",
+    "name": "Core Equity \u00b7 Demonstration",
+    "currency": "INR",
+    "synthetic": true,
+    "positionsAsOf": "2026-06-30",
+    "benchmarkName": "Illustrative Indian equity TRI"
+  },
+  "valuations": [
+    {
+      "date": "2026-01-02",
+      "value": "10000000",
+      "external_flow": "0",
+      "benchmark_index": "100"
+    },
+    {
+      "date": "2026-02-02",
+      "value": "10600000",
+      "external_flow": "500000",
+      "benchmark_index": "103"
+    },
+    {
+      "date": "2026-03-02",
+      "value": "10550000",
+      "external_flow": "0",
+      "benchmark_index": "100.5"
+    },
+    {
+      "date": "2026-04-01",
+      "value": "11200000",
+      "external_flow": "-200000",
+      "benchmark_index": "105"
+    },
+    {
+      "date": "2026-05-04",
+      "value": "12100000",
+      "external_flow": "0",
+      "benchmark_index": "109"
+    },
+    {
+      "date": "2026-06-01",
+      "value": "12650000",
+      "external_flow": "0",
+      "benchmark_index": "112"
+    },
+    {
+      "date": "2026-06-30",
+      "value": "13060000",
+      "external_flow": "0",
+      "benchmark_index": "114.2"
+    }
+  ],
+  "positions": [
+    {
+      "source": "internal",
+      "symbol": "RELIANCE",
+      "isin": "INE002A01018",
+      "quantity": "1500",
+      "price": "3000"
+    },
+    {
+      "source": "internal",
+      "symbol": "HDFCBANK",
+      "isin": "INE040A01034",
+      "quantity": "2000",
+      "price": "1700"
+    },
+    {
+      "source": "internal",
+      "symbol": "INFY",
+      "isin": "INE009A01021",
+      "quantity": "1800",
+      "price": "1500"
+    },
+    {
+      "source": "internal",
+      "symbol": "TCS",
+      "isin": "INE467B01029",
+      "quantity": "500",
+      "price": "3500"
+    },
+    {
+      "source": "internal",
+      "symbol": "SBIN",
+      "isin": "INE062A01020",
+      "quantity": "500",
+      "price": "800"
+    },
+    {
+      "source": "internal",
+      "symbol": "INR",
+      "isin": "",
+      "quantity": "310000",
+      "price": "1"
+    },
+    {
+      "source": "broker",
+      "symbol": "RELIANCE",
+      "isin": "INE002A01018",
+      "quantity": "1490",
+      "price": "3000"
+    },
+    {
+      "source": "broker",
+      "symbol": "HDFCBANK",
+      "isin": "INE040A01034",
+      "quantity": "2000",
+      "price": "1700"
+    },
+    {
+      "source": "broker",
+      "symbol": "TCS",
+      "isin": "INE467B01029",
+      "quantity": "500",
+      "price": "3498"
+    },
+    {
+      "source": "broker",
+      "symbol": "SBIN",
+      "isin": "INE062A01020",
+      "quantity": "500",
+      "price": "800"
+    },
+    {
+      "source": "broker",
+      "symbol": "ITC",
+      "isin": "INE154A01025",
+      "quantity": "100",
+      "price": "400"
+    },
+    {
+      "source": "broker",
+      "symbol": "INR",
+      "isin": "",
+      "quantity": "309500",
+      "price": "1"
+    }
+  ]
+}

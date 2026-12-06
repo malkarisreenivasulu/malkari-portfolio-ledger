@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Open-source Indian portfolio reconciliation, performance evidence and client reporting. Local-first, transparent calculations."
+    />
+    <title>Malkari Portfolio Ledger</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#overview"
+        ><img src="mark.svg" alt="" width="38" height="38" /><span
+          >malkari<strong>portfolio ledger</strong></span
+        ></a
+      >
+      <div class="workspace-label">PORTFOLIO OPERATIONS</div>
+      <nav aria-label="Main navigation">
+        <a href="#overview" data-page="overview"><span>◈</span> Overview</a
+        ><a href="#reconciliation" data-page="reconciliation"
+          ><span>≋</span> Reconciliation <b id="nav-count">5</b></a
+        ><a href="#performance" data-page="performance"
+          ><span>⌁</span> Performance</a
+        ><a href="#report" data-page="report"><span>▤</span> Client report</a
+        ><a href="#methodology" data-page="methodology"
+          ><span>⊞</span> Methodology</a
+        >
+      </nav>
+      <div class="side-bottom">
+        <div class="local-icon">◎</div>
+        <strong>Your data. Your machine.</strong>
+        <p>
+          Files are processed in this browser. No account or broker connection.
+        </p>
+        <a
+          href="https://github.com/malkarisreenivasulu/malkari-portfolio-ledger"
+          >GitHub repository ↗</a
+        ><small>MIT · Developer preview v0.1</small>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <span class="crumb">WORKSPACE / </span
+          ><strong id="page-label">Overview</strong>
+        </div>
+        <div class="top-actions">
+          <span class="sample-badge" id="source-label">SYNTHETIC DEMO</span
+          ><button class="button secondary" id="reset-demo">Reset demo</button
+          ><button class="button primary" id="import-open">Import data</button>
+        </div>
+      </header>
+      <main id="content" tabindex="-1">
+        <div class="loading">Loading local demonstration…</div>
+      </main>
+      <footer>
+        <span>Malkari Portfolio Ledger · Original open-source software</span
+        ><a href="docs/USAGE.md">Usage guide</a
+        ><a href="docs/METHODOLOGY.md">Calculation contracts</a
+        ><span>Research workpapers · Manual review</span>
+      </footer>
+    </div>
+    <dialog id="evidence-dialog" aria-labelledby="evidence-title">
+      <div class="dialog-top">
+        <div>
+          <span class="eyebrow">SOURCE & CALCULATION</span>
+          <h2 id="evidence-title">Evidence</h2>
+        </div>
+        <button
+          class="icon-button"
+          data-close="evidence-dialog"
+          aria-label="Close evidence"
+        >
+          ×
+        </button>
+      </div>
+      <div id="evidence-body"></div>
+    </dialog>
+    <dialog id="import-dialog" aria-labelledby="import-title">
+      <div class="dialog-top">
+        <div>
+          <span class="eyebrow">LOCAL FILE IMPORT</span>
+          <h2 id="import-title">Bring the records together.</h2>
+        </div>
+        <button
+          class="icon-button"
+          data-close="import-dialog"
+          aria-label="Close import"
+        >
+          ×
+        </button>
+      </div>
+      <p>
+        Import both CSV files. Current data changes only after validation
+        succeeds. Nothing is uploaded or saved automatically.
+      </p>
+      <form id="import-form">
+        <div class="form-grid">
+          <label
+            >Portfolio label<input
+              id="import-name"
+              maxlength="120"
+              value="My Indian equity portfolio"
+              required /></label
+          ><label
+            >Positions as of (both sources)<input
+              id="import-date"
+              type="date"
+              value="2026-06-30"
+              required /></label
+          ><label
+            >Valuations CSV<input
+              type="file"
+              id="valuations-file"
+              accept=".csv,text/csv"
+              required /></label
+          ><label
+            >Positions CSV<input
+              type="file"
+              id="positions-file"
+              accept=".csv,text/csv"
+              required
+          /></label>
+        </div>
+        <div class="notice">
+          External flows must occur at the supplied valuation boundaries, at
+          period end. Positive means contribution; negative means withdrawal.
+          Valuations must include all holdings and cash.
+        </div>
+        <p id="import-error" class="error" role="alert"></p>
+        <button class="button primary" type="submit">
+          Validate & load locally
+        </button>
+        <div class="template-links">
+          <a download href="examples/valuations.csv">Valuations template</a
+          ><a download href="examples/positions.csv">Positions template</a
+          ><a href="docs/DATA_FORMAT.md">Data format guide</a>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <noscript
+      >This local workbench requires JavaScript. The calculation library also
+      runs in Node.js; see the GitHub documentation.</noscript
+    >
+  </body>
+</html>
