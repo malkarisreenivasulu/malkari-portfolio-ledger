@@ -154,6 +154,11 @@ export function normalizeDataset(raw) {
     "Supply 2–10000 valuations",
   );
   const valuations = raw.valuations.map((r, i) => {
+    assert(
+      r.benchmark_index == null ||
+        ["string", "number"].includes(typeof r.benchmark_index),
+      "Benchmark must be numeric text or a number",
+    );
     const v = {
       row: i + 2,
       date: isoDate(r.date),
@@ -199,7 +204,10 @@ export function normalizeDataset(raw) {
     );
     const symbol = text(r.symbol, "symbol", 32);
     assert(/^[A-Z0-9&._ -]+$/.test(symbol), "Use uppercase instrument symbols");
-    const isin = r.isin ? text(r.isin, "ISIN", 12) : "";
+    const isin =
+      r.isin === undefined || r.isin === null || r.isin === ""
+        ? ""
+        : text(r.isin, "ISIN", 12);
     assert(
       !isin || /^[A-Z]{2}[A-Z0-9]{9}[0-9]$/.test(isin),
       "Invalid ISIN syntax",

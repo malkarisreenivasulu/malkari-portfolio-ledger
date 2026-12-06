@@ -317,3 +317,11 @@ test("flow-adjusted monetary endpoints cannot exceed safe precision", () => {
   f.valuations[1].external_flow = "-1";
   assert.throws(() => analyze(f));
 });
+test("JSON benchmark and identity types cannot coerce booleans or zero into valid data", () => {
+  const f = clone();
+  f.valuations[1].benchmark_index = true;
+  assert.throws(() => analyze(f));
+  const g = clone();
+  g.positions[0].isin = 0;
+  assert.throws(() => analyze(g));
+});
