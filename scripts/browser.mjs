@@ -175,6 +175,30 @@ try {
     await page.locator("#source-label").textContent(),
     /LOCAL IMPORT/,
   );
+  await page.locator('[data-page="overview"]').click();
+  await page.locator("#import-open").click();
+  await page
+    .locator("#valuations-file")
+    .setInputFiles({
+      name: "negative.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(
+        (await readFile("examples/valuations.csv", "utf8")).replace(
+          "13060000",
+          "9000000",
+        ),
+      ),
+    });
+  await page.locator("#import-form button[type=submit]").click();
+  await page.waitForFunction(() => ledger.result.performance.twr < 0);
+  assert.equal(
+    await page
+      .locator(".metrics .metric")
+      .nth(1)
+      .locator(".metric-value")
+      .evaluate((e) => e.classList.contains("negative")),
+    true,
+  );
   await page.locator("#reset-demo").click();
   assert.equal(
     await page.evaluate(() => ledger.result.data.portfolio.synthetic),
